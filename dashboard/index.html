@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar 18 — which pre-token protocol is worth farming next</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">RADAR-18</span>
+    <span class="tag">Which pre-token protocol is worth farming next — and what to do about it</span></div>
+  <div class="snap" id="snapLine"></div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="model" id="modelPanel">
+  <div class="mcol">
+    <h2>How the figure is made</h2>
+    <div id="valueLine"></div>
+    <div id="oddsLine"></div>
+    <div id="gateLine"></div>
+    <div id="bandLine"></div>
+    <div id="placeboLine"></div>
+  </div>
+  <div class="mcol">
+    <h2>Protocol accounting — nothing hidden</h2>
+    <div id="acctLine"></div>
+    <div id="neverRankedLine"></div>
+    <div id="stackBar"></div>
+    <div id="offListLine"></div>
+    <div id="integrityLine"></div>
+    <div id="caveatLine"></div>
+    <div id="rangeTable"></div>
+  </div>
+</section>
+
+<section class="controls">
+  <label>Deposit $<input id="dep" type="number" value="10000" step="1000" min="100"></label>
+  <label>Share <input id="share" type="range" value="7" step="1" min="1" max="20"><span id="shareVal" class="range-val">7%</span></label>
+  <label>Horizon <input id="weeks" type="range" value="12" step="1" min="1" max="52"><span id="weeksVal" class="range-val">12w</span></label>
+  <label>Verdict <select id="verdict"><option value="">all</option><option>FARM</option><option>MARGINAL</option><option>SKIP</option></select></label>
+  <label>Sort <select id="sort"><option value="implied">implied value</option><option value="netHr">net / hour</option><option value="net">net $</option><option value="tvl">TVL</option><option value="odds">token odds</option></select></label>
+  <label>Category <select id="catF"><option value="">all</option></select></label>
+  <label>Chain <select id="chainF"><option value="">all</option></select></label>
+  <label>Tier <select id="tierF"><option value="">all</option><option>watchlist</option><option>early</option><option>off-list</option></select></label>
+  <label>Search <input id="q" type="search" placeholder="name or slug"></label>
+  <button id="csvBtn" type="button">Export CSV</button>
+  <button id="jsonBtn" type="button">Export JSON</button>
+</section>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="board" class="on" type="button">Board</button>
+  <button data-tab="ledger" type="button">Ledger</button>
+  <button data-tab="live" type="button">Live tokens</button>
+  <button data-tab="model" type="button">Model &amp; validation</button>
+</nav>
+
+<main>
+  <section id="tab-board" class="tabpage">
+    <div id="margTable" class="marg-strip" hidden></div>
+    <table id="board"><thead><tr>
+      <th>#</th><th>Protocol</th><th>Chain</th><th>TVL</th><th>Value if launches</th><th>Token odds</th>
+      <th>Implied</th><th>Range P25–P75</th><th>Verdict</th><th>Net</th><th>Net/hr</th><th>Gas</th><th>Break-even share</th><th>Rank range</th>
+    </tr></thead><tbody id="rows"></tbody></table>
+    <p class="note" id="rowCount"></p>
+    <div id="detail"></div>
+  </section>
+  <section id="tab-ledger" class="tabpage" hidden>
+    <h2>Ledger — every protocol in the snapshot, accounted for</h2>
+    <div id="ledgerBody"></div>
+  </section>
+  <section id="tab-live" class="tabpage" hidden>
+    <h2>Live tokens — the 416 protocols that already have a token</h2>
+    <p class="note">They are the priced peers the value curve is fit on (89 clean comps) and the odds peers (442). Not ranked, listed for audit.</p>
+    <table id="liveTable"><thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Market cap</th><th>Mcap / TVL</th><th>Listed</th></tr></thead><tbody id="liveRows"></tbody></table>
+  </section>
+  <section id="tab-model" class="tabpage" hidden>
+    <h2>Model &amp; validation — every number, and how it was checked</h2>
+    <div id="modelBody"></div>
+  </section>
+</main>
+
+<footer class="integrity" id="footIntegrity"></footer>
+<script src="z-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
